@@ -1,0 +1,330 @@
+/* style.css */
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    :root {
+      --lime: #b6ff00;
+      --lime-dark: #8ecc00;
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --surface2: #1c1c1c;
+      --text: #f0f0f0;
+      --muted: #888;
+      --border: #2a2a2a;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top:0; left:0; width:100%; z-index:1000;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:18px 6%;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s;
+    }
+    .logo { font-family:'Bebas Neue',sans-serif; font-size:34px; letter-spacing:2px; color:var(--text); }
+    .logo span { color:var(--lime); }
+    .nav-links { display:flex; list-style:none; gap:36px; }
+    .nav-links a { text-decoration:none; color:var(--muted); font-size:14px; font-weight:500; letter-spacing:.5px; text-transform:uppercase; transition:.25s; }
+    .nav-links a:hover { color:var(--lime); }
+    .nav-cta { padding:10px 24px; background:var(--lime); color:#000; border:none; border-radius:50px; font-weight:700; font-size:13px; cursor:pointer; letter-spacing:.5px; transition:.25s; text-decoration:none; }
+    .nav-cta:hover { background:var(--lime-dark); transform:translateY(-1px); }
+    .menu-btn { display:none; background:none; border:none; color:var(--text); font-size:26px; cursor:pointer; }
+
+    /* ── HERO ── */
+    .hero {
+      height:100vh; min-height:700px;
+      background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1800') center/cover no-repeat;
+      display:flex; align-items:center;
+      position:relative; overflow:hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(120deg, rgba(0,0,0,0.88) 45%, rgba(182,255,0,0.07) 100%);
+    }
+    .hero-content { position:relative; z-index:2; max-width:760px; padding:0 6%; }
+    .tagline {
+      display:inline-block; color:var(--lime); font-size:11px; font-weight:700;
+      letter-spacing:5px; text-transform:uppercase; margin-bottom:20px;
+      border:1px solid rgba(182,255,0,0.35); padding:6px 14px; border-radius:50px;
+    }
+    .hero h1 {
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(56px,8vw,110px); line-height:.95;
+      margin-bottom:24px; letter-spacing:2px;
+    }
+    .hero h1 em { color:var(--lime); font-style:normal; }
+    .hero-text { color:#aaa; font-size:17px; line-height:1.7; max-width:520px; margin-bottom:36px; }
+    .hero-buttons { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:15px 34px; font-size:14px; font-weight:700;
+      border-radius:50px; text-decoration:none; letter-spacing:.5px;
+      transition: all .3s cubic-bezier(.25,.8,.25,1); cursor:pointer; border:none;
+    }
+    .btn-primary { background:var(--lime); color:#000; }
+    .btn-primary:hover { background:var(--lime-dark); transform:translateY(-3px); box-shadow:0 12px 35px rgba(182,255,0,0.35); }
+    .btn-secondary { background:transparent; color:#fff; border:2px solid rgba(255,255,255,0.4); }
+    .btn-secondary:hover { border-color:#fff; background:rgba(255,255,255,0.08); transform:translateY(-3px); }
+    .hero-badge {
+      position:absolute; right:7%; bottom:15%; z-index:2;
+      width:130px; height:130px; border-radius:50%;
+      background:var(--lime); color:#000;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      font-family:'Bebas Neue',sans-serif; font-size:38px; line-height:1;
+      animation: spin-slow 12s linear infinite;
+    }
+    .hero-badge small { font-family:'Inter',sans-serif; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+    @keyframes spin-slow { to { transform:rotate(360deg); } }
+
+    /* ── STATS ── */
+    .stats {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+      background:var(--border); border-top:1px solid var(--border);
+    }
+    .stat-card {
+      background:var(--surface); padding:48px 30px; text-align:center;
+      transition:.3s; cursor:default;
+    }
+    .stat-card:hover { background:var(--surface2); }
+    .stat-card h2 { font-family:'Bebas Neue',sans-serif; font-size:56px; color:var(--lime); letter-spacing:1px; line-height:1; }
+    .stat-card p { color:var(--muted); font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-top:8px; }
+
+    /* ── PROGRAMS ── */
+    .programs { padding:100px 6%; }
+    .section-label { color:var(--lime); font-size:11px; font-weight:700; letter-spacing:5px; text-transform:uppercase; text-align:center; margin-bottom:12px; }
+    .section-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(38px,6vw,70px); text-align:center; margin-bottom:60px; letter-spacing:2px; }
+    .program-container { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--border); border:1px solid var(--border); border-radius:20px; overflow:hidden; }
+    .program-card {
+      position:relative; overflow:hidden; aspect-ratio:3/4; cursor:pointer;
+      transition:.4s;
+    }
+    .program-card img { width:100%; height:100%; object-fit:cover; transition:.5s; }
+    .program-card:hover img { transform:scale(1.08); }
+    .program-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(0,0,0,0.9) 40%, transparent 100%);
+      display:flex; flex-direction:column; justify-content:flex-end; padding:30px;
+      transition:.3s;
+    }
+    .program-card:hover .program-overlay { background:linear-gradient(to top, rgba(0,0,0,0.92) 50%, rgba(182,255,0,0.05) 100%); }
+    .prog-tag { color:var(--lime); font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:8px; }
+    .program-overlay h3 { font-family:'Bebas Neue',sans-serif; font-size:32px; letter-spacing:1px; margin-bottom:8px; }
+    .program-overlay p { color:#bbb; font-size:14px; line-height:1.6; max-height:0; overflow:hidden; transition:.4s; }
+    .program-card:hover .program-overlay p { max-height:80px; }
+
+    /* ── ABOUT ── */
+    .about { display:grid; grid-template-columns:1fr 1fr; gap:0; background:var(--surface); }
+    .about-image { position:relative; min-height:560px; overflow:hidden; }
+    .about-image img { width:100%; height:100%; object-fit:cover; }
+    .about-image::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,transparent 60%,var(--surface) 100%); }
+    .about-content { padding:80px 6%; display:flex; flex-direction:column; justify-content:center; }
+    .about-content h2 { font-family:'Bebas Neue',sans-serif; font-size:clamp(42px,5vw,68px); margin-bottom:20px; letter-spacing:2px; }
+    .about-content p { color:#aaa; font-size:16px; line-height:1.8; margin-bottom:30px; }
+    .about-list { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:36px; }
+    .about-list li { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:500; color:var(--text); }
+    .about-list li::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--lime); flex-shrink:0; }
+
+    /* ── TRAINERS ── */
+    .trainers { padding:100px 6%; }
+    .trainer-container { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .trainer-card {
+      background:var(--surface); border-radius:20px; overflow:hidden;
+      border:1px solid var(--border); transition:.35s; cursor:pointer;
+    }
+    .trainer-card:hover { border-color:var(--lime); transform:translateY(-8px); box-shadow:0 20px 50px rgba(182,255,0,0.1); }
+    .trainer-img { position:relative; overflow:hidden; }
+    .trainer-img img { width:100%; height:340px; object-fit:cover; transition:.5s; display:block; }
+    .trainer-card:hover .trainer-img img { transform:scale(1.05); }
+    .trainer-info { padding:24px; }
+    .trainer-info h3 { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:1px; margin-bottom:4px; }
+    .trainer-info p { color:var(--lime); font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+    .trainer-social { display:flex; gap:10px; margin-top:16px; }
+    .trainer-social a { width:34px; height:34px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--muted); text-decoration:none; font-size:14px; transition:.25s; }
+    .trainer-social a:hover { border-color:var(--lime); color:var(--lime); }
+
+    /* ── PRICING ── */
+    .pricing { padding:100px 6%; background:var(--surface); }
+    .pricing-container { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:1100px; margin:0 auto; }
+    .price-card {
+      background:var(--bg); border:1px solid var(--border); border-radius:24px;
+      padding:48px 36px; text-align:center; transition:.35s; position:relative; overflow:hidden;
+    }
+    .price-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--border); transition:.3s; }
+    .price-card:hover::before, .price-card.featured::before { background:var(--lime); }
+    .price-card:hover { border-color:rgba(182,255,0,0.3); transform:translateY(-8px); }
+    .price-card.featured { border-color:rgba(182,255,0,0.4); background: linear-gradient(160deg,#141414 0%,#1a2200 100%); }
+    .plan-badge { display:inline-block; background:var(--lime); color:#000; font-size:10px; font-weight:800; letter-spacing:3px; text-transform:uppercase; padding:4px 12px; border-radius:50px; margin-bottom:20px; }
+    .price-card h3 { font-family:'Bebas Neue',sans-serif; font-size:32px; letter-spacing:2px; margin-bottom:8px; }
+    .price-num { display:flex; align-items:flex-start; justify-content:center; gap:4px; margin:20px 0; }
+    .price-num sup { font-size:22px; color:var(--lime); margin-top:10px; }
+    .price-num span { font-family:'Bebas Neue',sans-serif; font-size:72px; color:var(--lime); line-height:1; }
+    .price-num sub { font-size:14px; color:var(--muted); align-self:flex-end; margin-bottom:10px; }
+    .price-features { list-style:none; margin:24px 0 32px; text-align:left; }
+    .price-features li { padding:10px 0; border-bottom:1px solid var(--border); font-size:14px; color:#ccc; display:flex; align-items:center; gap:10px; }
+    .price-features li::before { content:'✓'; color:var(--lime); font-weight:800; }
+    .price-btn { width:100%; padding:16px; border:2px solid var(--lime); border-radius:50px; background:transparent; color:var(--lime); font-weight:700; font-size:14px; letter-spacing:1px; cursor:pointer; transition:.3s; text-transform:uppercase; }
+    .price-btn:hover, .featured .price-btn { background:var(--lime); color:#000; }
+
+    /* ── SHOP ── */
+    .shop { padding:100px 6%; }
+    .shop-filters { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:48px; }
+    .filter-btn { padding:9px 22px; border-radius:50px; border:1px solid var(--border); background:transparent; color:var(--muted); font-size:13px; font-weight:600; cursor:pointer; transition:.25s; letter-spacing:.5px; }
+    .filter-btn:hover, .filter-btn.active { border-color:var(--lime); color:var(--lime); background:rgba(182,255,0,0.06); }
+    .shop-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .shop-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:18px;
+      overflow:hidden; transition:.35s; cursor:pointer; position:relative;
+    }
+    .shop-card:hover { border-color:rgba(182,255,0,0.3); transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,0.4); }
+    .shop-img { position:relative; overflow:hidden; aspect-ratio:1; }
+    .shop-img img { width:100%; height:100%; object-fit:cover; transition:.5s; }
+    .shop-card:hover .shop-img img { transform:scale(1.07); }
+    .shop-badge { position:absolute; top:12px; left:12px; background:var(--lime); color:#000; font-size:10px; font-weight:800; letter-spacing:1px; padding:4px 10px; border-radius:50px; }
+    .shop-info { padding:18px; }
+    .shop-cat { color:var(--muted); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+    .shop-info h4 { font-size:15px; font-weight:600; margin-bottom:4px; }
+    .shop-info .stars { color:var(--lime); font-size:12px; margin-bottom:10px; }
+    .shop-footer { display:flex; align-items:center; justify-content:space-between; }
+    .shop-price { font-family:'Bebas Neue',sans-serif; font-size:24px; color:var(--lime); }
+    .shop-price del { font-family:'Inter',sans-serif; font-size:13px; color:var(--muted); margin-right:6px; }
+    .add-btn { width:34px; height:34px; border-radius:50%; background:var(--lime); border:none; color:#000; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-weight:700; transition:.25s; flex-shrink:0; }
+    .add-btn:hover { background:var(--lime-dark); transform:scale(1.1); }
+    /* Cart */
+    .cart-bar { position:fixed; bottom:28px; right:28px; z-index:999; }
+    .cart-bubble {
+      background:var(--lime); color:#000; border:none; border-radius:50px;
+      padding:14px 22px; font-weight:800; font-size:14px; cursor:pointer;
+      display:flex; align-items:center; gap:10px; box-shadow:0 8px 30px rgba(182,255,0,0.35);
+      transition:.25s; letter-spacing:.5px;
+    }
+    .cart-bubble:hover { background:var(--lime-dark); transform:translateY(-2px); }
+    #cart-count { background:#000; color:var(--lime); border-radius:50%; width:22px; height:22px; display:flex; align-items:center; justify-content:center; font-size:12px; }
+
+    /* ── BMI CALCULATOR ── */
+    .bmi-section { padding:100px 6%; background:var(--surface); }
+    .bmi-wrapper { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; max-width:1100px; margin:0 auto; }
+    .bmi-intro h2 { font-family:'Bebas Neue',sans-serif; font-size:clamp(40px,5vw,66px); letter-spacing:2px; margin-bottom:16px; line-height:1; }
+    .bmi-intro p { color:#aaa; font-size:15px; line-height:1.8; }
+    .bmi-scale { margin-top:28px; display:flex; flex-direction:column; gap:8px; }
+    .bmi-range { display:flex; align-items:center; gap:12px; font-size:13px; }
+    .bmi-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+    .bmi-card { background:var(--bg); border:1px solid var(--border); border-radius:24px; padding:40px; }
+    .bmi-toggle { display:flex; background:var(--surface2); border-radius:50px; padding:4px; margin-bottom:28px; }
+    .toggle-btn { flex:1; padding:10px; border:none; border-radius:50px; background:transparent; color:var(--muted); font-weight:600; font-size:13px; cursor:pointer; transition:.25s; }
+    .toggle-btn.active { background:var(--lime); color:#000; }
+    .bmi-fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+    .bmi-field { display:flex; flex-direction:column; gap:6px; }
+    .bmi-field label { font-size:12px; color:var(--muted); font-weight:600; letter-spacing:1px; text-transform:uppercase; }
+    .bmi-field input {
+      padding:14px 16px; background:var(--surface2); border:1px solid var(--border);
+      border-radius:12px; color:var(--text); font-size:16px; font-weight:600; outline:none; transition:.25s;
+    }
+    .bmi-field input:focus { border-color:var(--lime); }
+    .bmi-btn { width:100%; padding:16px; margin-top:10px; border:none; border-radius:14px; background:var(--lime); color:#000; font-size:15px; font-weight:800; cursor:pointer; letter-spacing:.5px; transition:.25s; }
+    .bmi-btn:hover { background:var(--lime-dark); }
+    .bmi-result { margin-top:20px; padding:24px; background:var(--surface2); border-radius:16px; display:none; border:1px solid var(--border); }
+    .bmi-result.show { display:block; }
+    .bmi-result-num { font-family:'Bebas Neue',sans-serif; font-size:64px; line-height:1; }
+    .bmi-result-label { font-size:14px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:4px; }
+    .bmi-bar { width:100%; height:10px; border-radius:10px; background:linear-gradient(90deg,#60a5fa,#34d399,#fbbf24,#f87171); margin-top:16px; position:relative; overflow:visible; }
+    .bmi-marker { position:absolute; top:-4px; width:18px; height:18px; border-radius:50%; background:#fff; border:3px solid #000; transform:translateX(-50%); transition:.5s; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { padding:100px 6%; }
+    .testimonial-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .test-card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:36px; transition:.3s; }
+    .test-card:hover { border-color:rgba(182,255,0,0.25); transform:translateY(-4px); }
+    .test-stars { color:var(--lime); font-size:16px; margin-bottom:16px; }
+    .test-card p { color:#bbb; font-size:15px; line-height:1.8; margin-bottom:20px; font-style:italic; }
+    .test-author { display:flex; align-items:center; gap:12px; }
+    .test-avatar { width:42px; height:42px; border-radius:50%; background:var(--lime); color:#000; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; flex-shrink:0; }
+    .test-name { font-weight:700; font-size:14px; }
+    .test-role { color:var(--muted); font-size:12px; }
+
+    /* ── CONTACT ── */
+    .contact { padding:100px 6%; background:var(--surface); }
+    .contact-wrapper { display:grid; grid-template-columns:1fr 1.3fr; gap:60px; max-width:1100px; margin:0 auto; align-items:start; }
+    .contact-info h2 { font-family:'Bebas Neue',sans-serif; font-size:clamp(38px,5vw,60px); letter-spacing:2px; margin-bottom:20px; }
+    .contact-info p { color:#aaa; font-size:15px; line-height:1.8; margin-bottom:36px; }
+    .contact-items { display:flex; flex-direction:column; gap:20px; }
+    .contact-item { display:flex; align-items:center; gap:16px; }
+    .contact-icon { width:46px; height:46px; border-radius:12px; background:var(--bg); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+    .contact-text strong { display:block; font-size:13px; color:var(--text); }
+    .contact-text span { font-size:13px; color:var(--muted); }
+    .contact-form { background:var(--bg); border:1px solid var(--border); border-radius:24px; padding:40px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .form-group { display:flex; flex-direction:column; gap:7px; margin-bottom:14px; }
+    .form-group label { font-size:12px; color:var(--muted); font-weight:600; letter-spacing:1px; text-transform:uppercase; }
+    .form-group input, .form-group textarea, .form-group select {
+      padding:14px 16px; background:var(--surface2); border:1px solid var(--border);
+      border-radius:12px; color:var(--text); font-size:15px; outline:none; transition:.25s;
+      font-family:'Inter',sans-serif;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--lime); }
+    .form-group input.error, .form-group textarea.error { border-color:#f87171; }
+    .field-error { font-size:12px; color:#f87171; display:none; }
+    .field-error.show { display:block; }
+    .form-group textarea { height:130px; resize:vertical; }
+    .submit-btn { width:100%; padding:17px; border:none; border-radius:14px; background:var(--lime); color:#000; font-size:15px; font-weight:800; cursor:pointer; letter-spacing:.5px; transition:.3s; }
+    .submit-btn:hover { background:var(--lime-dark); transform:translateY(-2px); }
+    .form-msg { display:none; margin-top:14px; padding:14px 18px; border-radius:12px; font-size:14px; font-weight:600; text-align:center; }
+    .form-msg.success { display:block; background:rgba(52,211,153,0.1); border:1px solid #34d399; color:#34d399; }
+    .form-msg.error { display:block; background:rgba(248,113,113,0.1); border:1px solid #f87171; color:#f87171; }
+
+    /* ── FOOTER ── */
+    footer { background:#000; border-top:1px solid var(--border); padding:40px 6%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+    .footer-logo { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:2px; }
+    .footer-logo span { color:var(--lime); }
+    footer p { color:var(--muted); font-size:13px; }
+    .footer-links { display:flex; gap:20px; }
+    .footer-links a { color:var(--muted); text-decoration:none; font-size:13px; transition:.2s; }
+    .footer-links a:hover { color:var(--lime); }
+
+    /* ── ANIMATIONS ── */
+    .reveal { opacity:0; transform:translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1100px) {
+      .shop-grid { grid-template-columns:repeat(3,1fr); }
+    }
+    @media(max-width:900px) {
+      .stats, .program-container, .trainer-container, .pricing-container,
+      .testimonial-grid, .bmi-wrapper, .contact-wrapper { grid-template-columns:1fr; }
+      .about { grid-template-columns:1fr; }
+      .about-image { min-height:320px; }
+      .about-image::after { background:linear-gradient(0deg,var(--surface) 0%,transparent 50%); }
+      .shop-grid { grid-template-columns:repeat(2,1fr); }
+      .hero-badge { display:none; }
+      .form-row { grid-template-columns:1fr; }
+    }
+    @media(max-width:768px) {
+      .nav-links {
+        position:fixed; top:0; right:-100%; width:280px; height:100vh;
+        background:#000; flex-direction:column; padding:90px 30px 30px;
+        transition:.4s; gap:20px; border-left:1px solid var(--border);
+      }
+      .nav-links.active { right:0; }
+      .nav-cta { display:none; }
+      .menu-btn { display:block; }
+      .about-list { grid-template-columns:1fr; }
+      .shop-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-links { display:none; }
+    }
+    @media(max-width:540px) {
+      .shop-grid { grid-template-columns:1fr; }
+      .bmi-fields { grid-template-columns:1fr; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .reveal, .btn, .shop-card, .trainer-card, .price-card { transition:none; }
+    }

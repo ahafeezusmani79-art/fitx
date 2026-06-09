@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITX Fitness</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Cart Bubble -->
+  <div class="cart-bar">
+    <button class="cart-bubble" onclick="toggleCart()">
+      🛒 Cart <span id="cart-count">0</span>
+    </button>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">FIT<span>X</span></h1>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeNav()">Home</a></li>
+        <li><a href="#programs" onclick="closeNav()">Programs</a></li>
+        <li><a href="#trainers" onclick="closeNav()">Trainers</a></li>
+        <li><a href="#pricing" onclick="closeNav()">Pricing</a></li>
+        <li><a href="#shop" onclick="closeNav()">Shop</a></li>
+        <li><a href="#bmi" onclick="closeNav()">BMI</a></li>
+        <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Start Today →</a>
+      <button class="menu-btn" id="menuBtn" onclick="toggleNav()">☰</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="tagline">Train Smart • Live Better</span>
+      <h1>Build Your<br><em>Dream</em><br>Physique</h1>
+      <p class="hero-text">
+        Elite fitness coaching, science-backed workout plans, and personalized nutrition guidance — all in one place.
+      </p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Start Training →</a>
+        <a href="#programs" class="btn btn-secondary">Explore Programs</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <span>#1</span>
+      <small>GYM</small>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="stat-card reveal">
+      <h2 class="counter" data-target="15000">0</h2>
+      <p>Active Members</p>
+    </div>
+    <div class="stat-card reveal">
+      <h2 class="counter" data-target="120">0</h2>
+      <p>Expert Trainers</p>
+    </div>
+    <div class="stat-card reveal">
+      <h2 class="counter" data-target="98" data-suffix="%">0</h2>
+      <p>Success Rate</p>
+    </div>
+    <div class="stat-card reveal">
+      <h2>24/7</h2>
+      <p>Support</p>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section class="programs" id="programs">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Our Programs</h2>
+    <div class="program-container">
+      <div class="program-card reveal">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=900" alt="Weight Loss">
+        <div class="program-overlay">
+          <span class="prog-tag">Fat Burn</span>
+          <h3>Weight Loss</h3>
+          <p>Strategic cardio and strength training to shred fat and reveal your best body.</p>
+        </div>
+      </div>
+      <div class="program-card reveal">
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=900" alt="Muscle Building">
+        <div class="program-overlay">
+          <span class="prog-tag">Hypertrophy</span>
+          <h3>Muscle Building</h3>
+          <p>Progressive overload and recovery protocols designed for serious size gains.</p>
+        </div>
+      </div>
+      <div class="program-card reveal">
+        <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?q=80&w=900" alt="Cardio Training">
+        <div class="program-overlay">
+          <span class="prog-tag">Endurance</span>
+          <h3>Cardio Training</h3>
+          <p>Build a heart of iron with structured HIIT and zone-2 endurance sessions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200" alt="FITX Gym">
+    </div>
+    <div class="about-content reveal">
+      <p class="section-label">Why FITX</p>
+      <h2>Built for People Who Mean It</h2>
+      <p>We don't do generic. Every plan is engineered around your body, your goals, and your schedule — backed by certified coaches who train elite athletes.</p>
+      <ul class="about-list">
+        <li>Certified Personal Trainers</li>
+        <li>Nutrition & Meal Planning</li>
+        <li>Modern Equipment</li>
+        <li>Flexible Membership</li>
+        <li>Progress Tracking App</li>
+        <li>Recovery & Wellness</li>
+      </ul>
+      <a href="#pricing" class="btn btn-primary">View Plans →</a>
+    </div>
+  </section>
+
+  <!-- Trainers -->
+  <section class="trainers" id="trainers">
+    <p class="section-label">The Team</p>
+    <h2 class="section-title">Meet Our Trainers</h2>
+    <div class="trainer-container">
+      <div class="trainer-card reveal">
+        <div class="trainer-img">
+          <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=800" alt="Alex Carter">
+        </div>
+        <div class="trainer-info">
+          <h3>Alex Carter</h3>
+          <p>Strength Coach</p>
+          <div class="trainer-social">
+            <a href="#" title="Instagram">IG</a>
+            <a href="#" title="Twitter">TW</a>
+            <a href="#" title="LinkedIn">LI</a>
+          </div>
+        </div>
+      </div>
+      <div class="trainer-card reveal">
+        <div class="trainer-img">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800" alt="Sophia Lee">
+        </div>
+        <div class="trainer-info">
+          <h3>Sophia Lee</h3>
+          <p>Yoga & Wellness Expert</p>
+          <div class="trainer-social">
+            <a href="#" title="Instagram">IG</a>
+            <a href="#" title="Twitter">TW</a>
+            <a href="#" title="LinkedIn">LI</a>
+          </div>
+        </div>
+      </div>
+      <div class="trainer-card reveal">
+        <div class="trainer-img">
+          <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800" alt="Daniel James">
+        </div>
+        <div class="trainer-info">
+          <h3>Daniel James</h3>
+          <p>Cardio Specialist</p>
+          <div class="trainer-social">
+            <a href="#" title="Instagram">IG</a>
+            <a href="#" title="Twitter">TW</a>
+            <a href="#" title="LinkedIn">LI</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <p class="section-label">Membership</p>
+    <h2 class="section-title">Simple, Clear Pricing</h2>
+    <div class="pricing-container">
+      <div class="price-card reveal">
+        <span class="plan-badge">Starter</span>
+        <h3>Basic</h3>
+        <div class="price-num"><sup>$</sup><span>19</span><sub>/mo</sub></div>
+        <ul class="price-features">
+          <li>Full Gym Access</li>
+          <li>1 Trainer Session/month</li>
+          <li>Locker Access</li>
+          <li>Mobile App</li>
+        </ul>
+        <button class="price-btn">Choose Basic</button>
+      </div>
+      <div class="price-card featured reveal">
+        <span class="plan-badge">Most Popular</span>
+        <h3>Pro</h3>
+        <div class="price-num"><sup>$</sup><span>49</span><sub>/mo</sub></div>
+        <ul class="price-features">
+          <li>Everything in Basic</li>
+          <li>Personal Coaching (4×)</li>
+          <li>Custom Workout Plan</li>
+          <li>Nutrition Guidance</li>
+          <li>Progress Tracking</li>
+        </ul>
+        <button class="price-btn">Choose Pro</button>
+      </div>
+      <div class="price-card reveal">
+        <span class="plan-badge">Premium</span>
+        <h3>Elite</h3>
+        <div class="price-num"><sup>$</sup><span>99</span><sub>/mo</sub></div>
+        <ul class="price-features">
+          <li>Everything in Pro</li>
+          <li>Unlimited Coaching</li>
+          <li>Advanced Nutrition Plan</li>
+          <li>VIP Recovery Suite</li>
+          <li>24/7 Priority Support</li>
+        </ul>
+        <button class="price-btn">Choose Elite</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section class="shop" id="shop">
+    <p class="section-label">FITX Store</p>
+    <h2 class="section-title">Shop Premium Gear</h2>
+    <div class="shop-filters">
+      <button class="filter-btn active" data-filter="all">All Products</button>
+      <button class="filter-btn" data-filter="supplements">Supplements</button>
+      <button class="filter-btn" data-filter="equipment">Equipment</button>
+      <button class="filter-btn" data-filter="accessories">Accessories</button>
+      <button class="filter-btn" data-filter="apparel">Apparel</button>
+    </div>
+    <div class="shop-grid" id="shopGrid">
+      <!-- Products injected by JS -->
+    </div>
+  </section>
+
+  <!-- BMI Calculator -->
+  <section class="bmi-section" id="bmi">
+    <div class="bmi-wrapper">
+      <div class="bmi-intro reveal">
+        <p class="section-label">Health Tool</p>
+        <h2>BMI<br>Calculator</h2>
+        <p>Know where you stand. Use your BMI as a starting point — then let our coaches take you somewhere better.</p>
+        <div class="bmi-scale">
+          <div class="bmi-range"><div class="bmi-dot" style="background:#60a5fa"></div><span>Under 18.5 — Underweight</span></div>
+          <div class="bmi-range"><div class="bmi-dot" style="background:#34d399"></div><span>18.5–24.9 — Normal weight</span></div>
+          <div class="bmi-range"><div class="bmi-dot" style="background:#fbbf24"></div><span>25–29.9 — Overweight</span></div>
+          <div class="bmi-range"><div class="bmi-dot" style="background:#f87171"></div><span>30+ — Obese</span></div>
+        </div>
+      </div>
+      <div class="bmi-card reveal">
+        <div class="bmi-toggle">
+          <button class="toggle-btn active" id="metricBtn" onclick="setUnit('metric')">Metric (kg/cm)</button>
+          <button class="toggle-btn" id="imperialBtn" onclick="setUnit('imperial')">Imperial (lb/in)</button>
+        </div>
+        <div class="bmi-fields">
+          <div class="bmi-field">
+            <label id="weightLabel">Weight (kg)</label>
+            <input type="number" id="bmiWeight" placeholder="70" min="1">
+          </div>
+          <div class="bmi-field">
+            <label id="heightLabel">Height (cm)</label>
+            <input type="number" id="bmiHeight" placeholder="175" min="1">
+          </div>
+        </div>
+        <button class="bmi-btn" onclick="calcBMI()">Calculate My BMI</button>
+        <div class="bmi-result" id="bmiResult">
+          <div class="bmi-result-num" id="bmiNum">—</div>
+          <div class="bmi-result-label" id="bmiLabel">—</div>
+          <div class="bmi-bar"><div class="bmi-marker" id="bmiMarker"></div></div>
+          <p id="bmiAdvice" style="margin-top:16px;color:#aaa;font-size:13px;line-height:1.7;"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <p class="section-label">Reviews</p>
+    <h2 class="section-title">What Members Say</h2>
+    <div class="testimonial-grid">
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p>"FITX completely transformed my fitness journey. Lost 18 kg in 4 months with the Pro plan — my trainer Alex is a genius."</p>
+        <div class="test-author">
+          <div class="test-avatar">AR</div>
+          <div><div class="test-name">Ahmed Raza</div><div class="test-role">Pro Member · 6 months</div></div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p>"The BMI tool got me started. The Elite plan kept me going. I've never felt this strong in my life — absolute game changer."</p>
+        <div class="test-author">
+          <div class="test-avatar">SK</div>
+          <div><div class="test-name">Sara Khan</div><div class="test-role">Elite Member · 1 year</div></div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★☆</div>
+        <p>"Started with Basic, upgraded to Pro after two weeks. The custom workout plans alone are worth 10× the price. Highly recommend."</p>
+        <div class="test-author">
+          <div class="test-avatar">JM</div>
+          <div><div class="test-name">James Malik</div><div class="test-role">Pro Member · 3 months</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="contact-wrapper">
+      <div class="contact-info reveal">
+        <p class="section-label">Get In Touch</p>
+        <h2>Let's Start Your Journey</h2>
+        <p>Have a question? Want to book a session? We're here and ready. Reach out and a coach will get back to you within 2 hours.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-text"><strong>Location</strong><span>123 Fitness Ave, Karachi, PK</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-text"><strong>Phone</strong><span>+92 300 1234567</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-text"><strong>Email</strong><span>hello@fitxfitness.com</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⏰</div>
+            <div class="contact-text"><strong>Hours</strong><span>Mon–Sat: 5AM–11PM · Sun: 7AM–8PM</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="Ahmed">
+            <span class="field-error" id="fnameErr">Please enter your first name</span>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Raza">
+            <span class="field-error" id="lnameErr">Please enter your last name</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="ahmed@email.com">
+          <span class="field-error" id="emailErr">Please enter a valid email address</span>
+        </div>
+        <div class="form-group">
+          <label>Interested In</label>
+          <select id="interest" style="appearance:none;-webkit-appearance:none;">
+            <option value="">Select a program...</option>
+            <option>Weight Loss</option>
+            <option>Muscle Building</option>
+            <option>Cardio Training</option>
+            <option>Personal Coaching</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea id="message" placeholder="Tell us about your goals..."></textarea>
+          <span class="field-error" id="msgErr">Please write a message</span>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">Send Message →</button>
+        <div class="form-msg" id="formMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">FIT<span>X</span></div>
+    <p>© 2026 FITX Fitness. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Instagram</a>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
